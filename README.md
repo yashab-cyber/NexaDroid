@@ -10,8 +10,9 @@
 [![Website](https://img.shields.io/badge/Website-Live%20Demo-34D399?style=for-the-badge)](https://yashab-cyber.github.io/NexaDroid/)
 [![Android](https://img.shields.io/badge/Android-API%2026%2B%20%7C%20Kotlin%20%26%20Compose-818CF8?style=for-the-badge)](android/)
 [![Backend](https://img.shields.io/badge/Backend-FastAPI%20%2B%20PostgreSQL-0284C7?style=for-the-badge)](backend/)
+[![X](https://img.shields.io/badge/X-@__ghostofsol-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/_ghostofsol)
 
-**[Live Website](https://yashab-cyber.github.io/NexaDroid/) · [Download APK (v1.0.0)](https://github.com/yashab-cyber/NexaDroid/releases/tag/v1.0.0) · [Architecture](docs/ARCHITECTURE.md) · [API Docs](docs/API.md) · [Security](docs/SECURITY_PRIVACY.md)**
+**[Live Website](https://yashab-cyber.github.io/NexaDroid/) · [Download APK (v1.0.0)](https://github.com/yashab-cyber/NexaDroid/releases/tag/v1.0.0) · [Architecture](docs/ARCHITECTURE.md) · [API Docs](docs/API.md) · [Security](docs/SECURITY_PRIVACY.md) · [X (@_ghostofsol)](https://x.com/_ghostofsol)**
 
 </div>
 
@@ -179,3 +180,11 @@ In the Android app under **Settings & Privacy**, set Backend URL to `http://10.0
 - [Database Schema Reference](docs/DATABASE_SCHEMA.md)
 - [Build & Configuration Guide](docs/BUILD_AND_RUN.md)
 - [Security & Privacy Architecture](docs/SECURITY_PRIVACY.md)
+
+---
+
+## Author & Connect
+
+- **Creator**: [Yashab Alam (`yashab-cyber`)](https://github.com/yashab-cyber)
+- **X (Twitter)**: [@_ghostofsol](https://x.com/_ghostofsol)
+- **Website**: [https://yashab-cyber.github.io/NexaDroid/](https://yashab-cyber.github.io/NexaDroid/)
