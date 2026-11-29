@@ -1,44 +1,18 @@
-# Byte-compiled / optimized / cache
+# NexaDroid Workspace .gitignore
+*.iml
+.gradle/
+**/build/
+local.properties
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-
-# Distribution / packaging
-build/
-dist/
-*.egg-info/
-*.egg
-.eggs/
-wheels/
-
-# Virtual environments
+.pytest_cache/
+*.db
+*.sqlite3
+.env
 .venv/
 venv/
-env/
-ENV/
-
-# Test / coverage
-.pytest_cache/
-.mypy_cache/
-.coverage
-.coverage.*
-htmlcov/
-coverage.xml
-
-# Tooling caches
-.tox/
-
-# Application runtime artifacts
-results/
-data/*.db
-*.log
-
-# Local config / secrets
-.env
-
-# IDE / editor
-.idea/
-.vscode/
-*.swp
-.DS_Store
