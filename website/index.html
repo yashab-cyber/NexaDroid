@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexaDroid — Next-Generation Android AI Operating Companion</title>
+  <meta name="description" content="NexaDroid transforms an Android smartphone into an intelligent, privacy-first, context-aware personal computing environment with hybrid local/cloud AI, semantic RAG memory, consent-gated screen OCR, voice, and Android automation." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="neural-bg" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="assets/logo.png" alt="NexaDroid Logo" class="brand-logo" />
+        <div>
+          <span class="brand-name">NexaDroid</span>
+          <span class="brand-tag">v1.0.0 • Android AI OS</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#screens">8 Screens</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#security">Privacy</a>
+        <a href="#quickstart">Quick Start</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="btn-icon" aria-label="Toggle dark and light theme" title="Switch Theme">
+          <span id="theme-icon">☀</span>
+        </button>
+        <a class="btn btn-outline" href="https://github.com/yashab-cyber/NexaDroid" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary" href="https://github.com/yashab-cyber/NexaDroid/releases/tag/v1.0.0" target="_blank" rel="noopener">Download APK</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="pill-row">
+          <span class="pill pill-cyan">Hybrid Local + Cloud AI</span>
+          <span class="pill pill-emerald">Privacy-First &amp; Offline Ready</span>
+          <span class="pill pill-violet">14 Android Modules + FastAPI</span>
+        </div>
+        <h1>An Intelligent Operating Companion for Android.</h1>
+        <p class="hero-lead">
+          Beyond a chatbot. NexaDroid understands your on-screen context with explicit consent, remembers across a semantic Knowledge Graph, routes intelligently between on-device models and cloud reasoning, and automates Android safely behind confirmation gates.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="https://github.com/yashab-cyber/NexaDroid/releases/download/v1.0.0/app-debug.apk" target="_blank" rel="noopener">
+            Download v1.0.0 APK (58 MB)
+          </a>
+          <a class="btn btn-outline btn-lg" href="https://github.com/yashab-cyber/NexaDroid" target="_blank" rel="noopener">
+            Explore Source Code
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#screens">Preview 8 Screens →</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>14</strong><span>Kotlin/Compose Modules</span></div>
+          <div><strong>8</strong><span>Production UI Screens</span></div>
+          <div><strong>128-D</strong><span>Offline RAG Vectors</span></div>
+          <div><strong>AES-256</strong><span>Keystore Encryption</span></div>
+        </div>
+      </div>
+
+      <!-- Interactive Hybrid AI Router Simulator -->
+      <div class="hero-sim glass-card">
+        <div class="sim-header">
+          <div class="sim-title">
+            <span class="pulse-dot" id="sim-pulse"></span>
+            <strong>Hybrid AI Router Live Preview</strong>
+          </div>
+          <label class="offline-switch">
+            <input type="checkbox" id="sim-offline" />
+            <span>Offline Mode</span>
+          </label>
+        </div>
+
+        <div class="sim-presets">
+          <button class="chip active" data-prompt="What do you remember about Project Atlas?" data-complex="false" data-private="false">Memory RAG</button>
+          <button class="chip" data-prompt="Open Android Wi-Fi settings and remind me to check VPN" data-complex="false" data-private="false">Android Action</button>
+          <button class="chip" data-prompt="Analyze and architect a cross-team Q4 strategy based on my notes" data-complex="true" data-private="false">Cloud Reasoning</button>
+          <button class="chip" data-prompt="Summarize this private invoice from my screen" data-complex="true" data-private="true">Private Screen OCR</button>
+        </div>
+
+        <div class="sim-input-row">
+          <input id="sim-input" type="text" value="What do you remember about Project Atlas?" aria-label="Test Hybrid Router prompt" />
+          <button id="sim-run" class="btn btn-primary">Route</button>
+        </div>
+
+        <div class="sim-output" id="sim-output">
+          <div class="route-badges">
+            <span class="pill pill-emerald" id="sim-route-badge">LOCAL • nexa-core-offline</span>
+            <span class="pill pill-cyan" id="sim-latency-badge">14 ms • 100% private</span>
+          </div>
+          <p class="sim-reason" id="sim-reason">Fast lightweight query handled locally with semantic memory RAG.</p>
+          <div class="sim-reply" id="sim-reply">
+            From your personal memory <strong>Project Atlas</strong> (92% match): Meeting with Maya Chen about Kubernetes rollout on Friday at 3 PM.
+          </div>
+          <div class="sim-meta" id="sim-meta">
+            <span class="pill pill-violet">Memory: Project Atlas</span>
+            <span class="pill pill-cyan">Graph: Atlas -[involves]-> Maya Chen</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Capabilities -->
+    <section id="capabilities" class="section container">
+      <div class="section-head">
+        <span class="eyebrow">Core Capabilities</span>
+        <h2>Built for Real Context, Not Empty Demos</h2>
+        <p>Every subsystem separates Android OS platform APIs from AI routing, encrypted storage, and optional FastAPI sync.</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="glass-card bento-card">
+          <div class="card-icon">⚡</div>
+          <h3>Hybrid Local &amp; Cloud Engine</h3>
+          <p>Routes automatically across on-device <code>NexaCore</code>, Ollama / llama.cpp GGUF models, and OpenAI, Anthropic, or Gemini with seamless offline fallback and token telemetry.</p>
+        </article>
+
+        <article class="glass-card bento-card">
+          <div class="card-icon">🧠</div>
+          <h3>3-Layer Memory &amp; Knowledge Graph</h3>
+          <p>Short-term session context, long-term approved memories, and automatic entity-relation graphs indexed with 128-dim dense embeddings and Markdown/JSON export.</p>
+        </article>
+
+        <article class="glass-card bento-card">
+          <div class="card-icon">👁</div>
+          <h3>Consent-Gated Screen Intelligence</h3>
+          <p>On-demand <code>MediaProjection</code> foreground capture, ML Kit OCR, and password-safe <code>AccessibilityService</code> inspection. Zero covert capture; sensitive apps excluded.</p>
+        </article>
+
+        <article class="glass-card bento-card">
+          <div class="card-icon">⚙</div>
+          <h3>Confirmation-Gated Automation</h3>
+          <p>Launch apps, open Settings, schedule WorkManager reminders, launch URLs, copy/share, draft SMS, manage notifications, and execute multi-step workflows safely.</p>
+        </article>
+
+        <article class="glass-card bento-card">
+          <div class="card-icon">🎙</div>
+          <h3>Voice Intelligence &amp; Barge-In</h3>
+          <p>Android <code>SpeechRecognizer</code> + configurable <code>TextToSpeech</code> with instant playback interruption on mic tap and opt-in foreground wake-phrase handling.</p>
+        </article>
+
+        <article class="glass-card bento-card">
+          <div class="card-icon">🛡</div>
+          <h3>Hardware-Backed Security</h3>
+          <p>Android Keystore AES-256-GCM field encryption, <code>EncryptedSharedPreferences</code> API key vault, live Permission Dashboard, audit log, and one-action full data wipe.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive 8 Screens Showcase -->
+    <section id="screens" class="section container">
+      <div class="section-head">
+        <span class="eyebrow">Obsidian Neural UI</span>
+        <h2>All 8 Production Screens</h2>
+        <p>Jetpack Compose + Material 3 adaptive layouts supporting dark &amp; light themes, phones, and tablets.</p>
+      </div>
+
+      <div class="screens-layout">
+        <div class="screen-tabs" role="tablist" aria-label="NexaDroid Screens">
+          <button class="screen-tab active" data-screen="chat">1. Home / AI Chat</button>
+          <button class="screen-tab" data-screen="memory">2. Memory Center</button>
+          <button class="screen-tab" data-screen="screen">3. Screen Intelligence</button>
+          <button class="screen-tab" data-screen="automation">4. Automation Center</button>
+          <button class="screen-tab" data-screen="models">5. AI Model Manager</button>
+          <button class="screen-tab" data-screen="projects">6. Project &amp; Task Manager</button>
+          <button class="screen-tab" data-screen="privacy">7. Settings &amp; Privacy</button>
+          <button class="screen-tab" data-screen="activity">8. System Activity Dashboard</button>
+        </div>
+
+        <div class="phone-frame glass-card">
+          <div class="phone-notch"></div>
+          <div class="phone-screen" id="phone-screen-content">
+            <!-- Populated cleanly by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section id="architecture" class="section container">
+      <div class="section-head">
+        <span class="eyebrow">Modular System Design</span>
+        <h2>14 Android Modules + Python FastAPI Backend</h2>
+        <p>Strict dependency boundaries with Hilt DI, Kotlin Coroutines &amp; Flow, Room SQLite, DataStore, FastAPI, WebSockets, and PostgreSQL.</p>
+      </div>
+
+      <div class="arch-grid">
+        <div class="glass-card">
+          <h3>Android Multi-Module Stack</h3>
+          <div class="module-pills">
+            <span>:app</span><span>:core</span><span>:security</span><span>:database</span>
+            <span>:networking</span><span>:local-models</span><span>:cloud-ai</span><span>:ai-engine</span>
+            <span>:memory</span><span>:screen-intelligence</span><span>:automation</span><span>:voice</span>
+            <span>:ui-components</span><span>:feature-settings</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Kotlin 1.9.24 + Jetpack Compose</strong> (BOM 2024.06.00 / Material 3)</li>
+            <li><strong>MVVM + Hilt 2.51.1 + Room 2.6.1</strong> + Jetpack DataStore</li>
+            <li><strong>ML Kit Text Recognition</strong> + MediaProjection + WorkManager</li>
+            <li><strong>OkHttp 4.12</strong> REST, SSE &amp; WebSocket real-time streaming</li>
+          </ul>
+        </div>
+
+        <div class="glass-card">
+          <h3>Companion Backend &amp; Storage</h3>
+          <div class="module-pills">
+            <span>FastAPI</span><span>WebSockets</span><span>SQLAlchemy Async</span>
+            <span>PostgreSQL 16</span><span>SQLite Fallback</span><span>Tesseract OCR</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>REST + WebSocket Hub</strong> (<code>/api/v1/*</code> &amp; <code>/ws/assistant</code>)</li>
+            <li><strong>PostgreSQL DDL</strong> in <code>backend/app/db/schema.sql</code> + Docker Compose</li>
+            <li><strong>Hybrid RAG &amp; Graph Sync</strong> mirroring mobile 128-dim embeddings</li>
+            <li><strong>Verified Test Suites</strong>: Gradle unit tests + Pytest integration tests</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security & Privacy -->
+    <section id="security" class="section container">
+      <div class="section-head">
+        <span class="eyebrow">Zero-Trust Guarantees</span>
+        <h2>Privacy Built Into Every Layer</h2>
+      </div>
+      <div class="privacy-grid">
+        <div class="glass-card">
+          <h4>No Silent Screen Capture</h4>
+          <p><code>ScreenCaptureService</code> activates only on explicit user tap and displays an ongoing OS notification. Banking &amp; password-manager packages are blocked by default.</p>
+        </div>
+        <div class="glass-card">
+          <h4>Password Fields Ignored</h4>
+          <p><code>NexaAccessibilityService</code> immediately skips any UI node marked <code>isPassword == true</code> and buffers only when inspection is explicitly armed.</p>
+        </div>
+        <div class="glass-card">
+          <h4>Mandatory Action Confirmation</h4>
+          <p>Every automation intent passes through <code>ActionConfirmationDialog</code> showing target, parameters, and risk level before execution.</p>
+        </div>
+        <div class="glass-card">
+          <h4>Complete Device Wipe</h4>
+          <p>One confirmed wipe clears Room tables, Knowledge Graph, DataStore, encrypted API keys, downloaded GGUF models, and cached captures.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Start -->
+    <section id="quickstart" class="section container">
+      <div class="section-head">
+        <span class="eyebrow">Deploy &amp; Build</span>
+        <h2>Get Running in Minutes</h2>
+      </div>
+
+      <div class="code-grid">
+        <div class="glass-card code-card">
+          <div class="code-head">
+            <strong>1. Build &amp; Test Android App</strong>
+            <button class="copy-btn" data-copy="cd android &amp;&amp; ./gradlew testDebugUnitTest assembleDebug">Copy</button>
+          </div>
+          <pre><code>git clone https://github.com/yashab-cyber/NexaDroid.git
+cd NexaDroid/android
+./gradlew testDebugUnitTest assembleDebug</code></pre>
+        </div>
+
+        <div class="glass-card code-card">
+          <div class="code-head">
+            <strong>2. Run FastAPI + PostgreSQL Backend</strong>
+            <button class="copy-btn" data-copy="docker compose up --build">Copy</button>
+          </div>
+          <pre><code>cp config/.env.example backend/.env
+docker compose up --build
+# Or local zero-config SQLite:
+cd backend &amp;&amp; uvicorn app.main:app --reload</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="NexaDroid" class="footer-logo" />
+        <span><strong>NexaDroid</strong> — Built for intelligent, private mobile computing.</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/yashab-cyber/NexaDroid" target="_blank" rel="noopener">Repository</a>
+        <a href="https://github.com/yashab-cyber/NexaDroid/releases/tag/v1.0.0" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/yashab-cyber/NexaDroid/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Docs</a>
+        <a href="https://github.com/yashab-cyber/NexaDroid/blob/main/docs/SECURITY_PRIVACY.md" target="_blank" rel="noopener">Security</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
