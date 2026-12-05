@@ -1,14 +1,17 @@
-// NexaDroid Website Interactive Logic
+// NexaDroid Website — Authentic Interactive Controls & Real Codebase Previews
 
 const THEME_KEY = "nexadroid_web_theme";
 const htmlEl = document.documentElement;
 const themeToggle = document.getElementById("theme-toggle");
-const themeIcon = document.getElementById("theme-icon");
+const sunIcon = document.getElementById("theme-icon-sun");
+const moonIcon = document.getElementById("theme-icon-moon");
 
 function applyTheme(theme) {
-  htmlEl.setAttribute("data-theme", theme);
-  themeIcon.textContent = theme === "dark" ? "☀" : "☾";
-  localStorage.setItem(THEME_KEY, theme);
+  const resolved = theme === "light" ? "light" : "dark";
+  htmlEl.setAttribute("data-theme", resolved);
+  sunIcon.classList.toggle("hidden", resolved !== "dark");
+  moonIcon.classList.toggle("hidden", resolved === "dark");
+  localStorage.setItem(THEME_KEY, resolved);
 }
 
 applyTheme(localStorage.getItem(THEME_KEY) || "dark");
@@ -17,278 +20,797 @@ themeToggle.addEventListener("click", () => {
   applyTheme(next);
 });
 
-// Neural Particle Canvas
-const canvas = document.getElementById("neural-bg");
-const ctx = canvas.getContext("2d");
-let particles = [];
+// Mobile Navigation Drawer
+const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+const mobileDrawer = document.getElementById("mobile-drawer");
+const menuIconOpen = document.getElementById("menu-icon-open");
+const menuIconClose = document.getElementById("menu-icon-close");
 
-function resizeCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-  const count = Math.min(48, Math.floor((canvas.width * canvas.height) / 28000));
-  particles = Array.from({ length: count }, () => ({
-    x: Math.random() * canvas.width,
-    y: Math.random() * canvas.height,
-    vx: (Math.random() - 0.5) * 0.35,
-    vy: (Math.random() - 0.5) * 0.35,
-    r: 1.5 + Math.random() * 1.8
-  }));
+function setDrawerOpen(open) {
+  mobileDrawer.hidden = !open;
+  mobileMenuBtn.setAttribute("aria-expanded", String(open));
+  menuIconOpen.classList.toggle("hidden", open);
+  menuIconClose.classList.toggle("hidden", !open);
 }
 
-function tickCanvas() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  const dark = htmlEl.getAttribute("data-theme") === "dark";
-  const dotColor = dark ? "rgba(56, 189, 248, 0.55)" : "rgba(2, 132, 199, 0.4)";
-  const lineColor = dark ? "rgba(129, 140, 248, 0.16)" : "rgba(79, 70, 229, 0.12)";
+mobileMenuBtn.addEventListener("click", () => {
+  setDrawerOpen(mobileDrawer.hidden);
+});
 
-  for (let i = 0; i < particles.length; i++) {
-    const p = particles[i];
-    p.x += p.vx;
-    p.y += p.vy;
-    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+mobileDrawer.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => setDrawerOpen(false));
+});
 
-    ctx.fillStyle = dotColor;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fill();
-
-    for (let j = i + 1; j < particles.length; j++) {
-      const q = particles[j];
-      const dx = p.x - q.x;
-      const dy = p.y - q.y;
-      if (dx * dx + dy * dy < 15000) {
-        ctx.strokeStyle = lineColor;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(p.x, p.y);
-        ctx.lineTo(q.x, q.y);
-        ctx.stroke();
-      }
-    }
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !mobileDrawer.hidden) {
+    setDrawerOpen(false);
+    mobileMenuBtn.focus();
   }
-  requestAnimationFrame(tickCanvas);
+});
+
+function escapeHtml(str) {
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
 }
 
-window.addEventListener("resize", resizeCanvas);
-resizeCanvas();
-tickCanvas();
+// ---------------------------------------------------------------------------
+// 1. Authentic HybridAiRouter.decideRoute() Inspector (mirrors HybridAiRouter.kt)
+// ---------------------------------------------------------------------------
+const COMPLEX_INDICATORS = [
+  "analyze",
+  "compare",
+  "architect",
+  "explain",
+  "strategy",
+  "plan",
+  "write code",
+  "reason",
+  "debug"
+];
 
-// Hybrid AI Router Simulator
+let routingMode = "AUTO";
+const flagPrivacy = document.getElementById("flag-privacy");
+const flagOnline = document.getElementById("flag-online");
+const flagAuth = document.getElementById("flag-auth");
 const simInput = document.getElementById("sim-input");
 const simRun = document.getElementById("sim-run");
-const simOffline = document.getElementById("sim-offline");
-const simRouteBadge = document.getElementById("sim-route-badge");
-const simLatencyBadge = document.getElementById("sim-latency-badge");
+const simOrb = document.getElementById("sim-orb");
+const simRoutePill = document.getElementById("sim-route-pill");
+const simModel = document.getElementById("sim-model");
 const simReason = document.getElementById("sim-reason");
+const simSignals = document.getElementById("sim-signals");
 const simReply = document.getElementById("sim-reply");
-const simMeta = document.getElementById("sim-meta");
-const simPulse = document.getElementById("sim-pulse");
+const simTags = document.getElementById("sim-tags");
 
-function runRouterSimulation(query) {
-  const q = query.trim();
-  if (!q) return;
-  const lower = q.toLowerCase();
-  const offline = simOffline.checked;
-  const isPrivate = lower.includes("private") || lower.includes("invoice") || lower.includes("screen");
-  const isComplex =
-    q.split(/\s+/).length > 12 ||
-    ["analyze", "architect", "strategy", "compare", "explain"].some((k) => lower.includes(k));
-  const hasAction = ["open ", "remind", "http", "setting", "message"].some((k) => lower.includes(k));
+function evaluateRouter() {
+  const prompt = simInput.value.trim() || "Summarize my saved project notes";
+  const lower = prompt.toLowerCase();
+  const words = prompt.split(/\s+/).filter(Boolean).length;
+  const matchedIndicators = COMPLEX_INDICATORS.filter((kw) => lower.includes(kw));
+
+  const offlineMode = routingMode === "OFFLINE";
+  const privacySensitive = flagPrivacy.checked;
+  const isOnline = flagOnline.checked;
+  const hasCloudAuth = flagAuth.checked;
 
   let target = "LOCAL";
-  let model = "nexa-core-offline";
-  let reason = "Fast lightweight query handled locally with semantic memory RAG.";
-  let latency = "14 ms • 100% private";
+  let reason = "";
+  let model = "nexa-core-offline (Embedded)";
 
-  if (offline) {
-    reason = "Offline mode active — answered strictly on-device with zero network traffic.";
-    simPulse.style.background = "var(--amber)";
-  } else if (isPrivate) {
-    reason = "Privacy-sensitive context locked to on-device runtime (never uploaded).";
-    simPulse.style.background = "var(--emerald)";
-  } else if (isComplex) {
+  if (offlineMode) {
+    reason = "Offline mode active";
+  } else if (routingMode === "LOCAL_ONLY") {
+    reason = "Routing policy locked to Local Only";
+  } else if (privacySensitive) {
+    reason = "Privacy-sensitive context kept strictly on-device";
+  } else if (!isOnline) {
+    reason = "No internet connectivity; using offline AI";
+  } else if (!hasCloudAuth) {
+    reason = "No cloud provider configured; using local AI";
+  } else if (routingMode === "CLOUD_PREFERRED") {
     target = "CLOUD";
-    model = "gpt-4o-mini / claude-3.5";
-    reason = "Complex reasoning task routed to authorized cloud model with retrieved RAG citations.";
-    latency = "420 ms • TLS + RAG";
-    simPulse.style.background = "var(--cyan)";
+    model = "gpt-4o-mini / claude-3-5-haiku / gemini-2.0-flash";
+    reason = "Routing policy prefers Cloud AI";
+  } else if (words > 18 || matchedIndicators.length > 0) {
+    target = "CLOUD";
+    model = "gpt-4o-mini / claude-3-5-haiku / gemini-2.0-flash";
+    reason = "Complex reasoning routed to authorized cloud provider";
   } else {
-    simPulse.style.background = "var(--emerald)";
+    reason = "Fast query handled locally for low latency & privacy";
   }
 
-  simRouteBadge.className = target === "LOCAL" ? "pill pill-emerald" : "pill pill-cyan";
-  simRouteBadge.textContent = `${target} • ${model}`;
-  simLatencyBadge.textContent = latency;
+  const isLocal = target === "LOCAL";
+  simRoutePill.textContent = target;
+  simRoutePill.className = `route-pill mono ${isLocal ? "route-local" : "route-cloud"}`;
+  simOrb.classList.toggle("is-offline", offlineMode || !isOnline || privacySensitive);
+  simModel.textContent = model;
   simReason.textContent = reason;
 
-  const metaTags = [];
-  if (lower.includes("atlas") || lower.includes("remember") || lower.includes("notes")) {
-    metaTags.push('<span class="pill pill-violet">Memory: Project Atlas (92%)</span>');
-    metaTags.push('<span class="pill pill-cyan">Graph: Atlas -[involves]-> Maya Chen</span>');
+  const hasAction = ["open ", "remind", "setting", "wifi", "wi-fi", "http", "sms"].some((k) =>
+    lower.includes(k)
+  );
+  const ragHits = lower.includes("atlas") || lower.includes("maya") || lower.includes("note") ? 2 : 1;
+  simSignals.textContent = `words=${words} (${words > 18 ? ">18" : "≤18"}) · indicators=${matchedIndicators.length} · rag_hits=${ragHits}`;
+
+  const tags = [];
+  if (lower.includes("atlas") || lower.includes("maya")) {
     simReply.innerHTML =
-      "From your personal memory <strong>Project Atlas</strong>: Meeting with Maya Chen about Kubernetes rollout on Friday at 3 PM.";
+      'Retrieved from <strong>Long-Term Memory</strong> (92% cosine match): Meeting with Maya Chen on Friday at 15:00 regarding the Project Atlas Kubernetes rollout.';
+    tags.push('<span class="tag tag-violet mono">Node: Maya Chen</span>');
+    tags.push('<span class="tag tag-cyan mono">Edge: Atlas -[involves]-&gt; Maya Chen</span>');
   } else if (hasAction) {
-    metaTags.push('<span class="pill pill-amber">Action Gate: Confirmation Required</span>');
     simReply.innerHTML =
-      "Prepared Android automation intent(s) awaiting your explicit tap in <code>ActionConfirmationDialog</code> before launching.";
-  } else if (isPrivate) {
-    metaTags.push('<span class="pill pill-emerald">Consent Verified • Local OCR</span>');
+      '<code>IntentActionParser</code> extracted candidate Android actions with <code>requiresConfirmation = true</code>. Opening <code>ActionConfirmationDialog</code> before execution.';
+    tags.push('<span class="tag tag-amber mono">ActionType: OPEN_SETTINGS / CREATE_REMINDER</span>');
+    tags.push('<span class="tag tag-emerald mono">Gate: Confirmation Required</span>');
+  } else if (privacySensitive || lower.includes("private") || lower.includes("invoice") || lower.includes("screen")) {
     simReply.innerHTML =
-      "Extracted invoice metadata on-device ($450.00 due Dec 15). Select highlights to promote to encrypted Long-Term Memory.";
+      'Screen context processed locally via ML Kit OCR &amp; <code>NexaCore</code>. Zero bytes transmitted to external providers; sensitive packages remain blocked by <code>PrivacyPolicyGuard</code>.';
+    tags.push('<span class="tag tag-emerald mono">On-Device Only</span>');
+    tags.push('<span class="tag tag-violet mono">AES-256-GCM Storage Option</span>');
+  } else if (!isLocal) {
+    simReply.innerHTML =
+      `Synthesizing "<strong>${escapeHtml(prompt.slice(0, 72))}</strong>" via authorized cloud provider with 128-dim local RAG citations attached over TLS.`;
+    tags.push(`<span class="tag tag-cyan mono">Matched: ${escapeHtml(matchedIndicators.join(", ") || "CLOUD_PREFERRED")}</span>`);
+    tags.push('<span class="tag tag-emerald mono">Local Fallback Ready</span>');
   } else {
-    metaTags.push('<span class="pill pill-cyan">Context Window + RAG Ready</span>');
     simReply.innerHTML =
-      `Processed "${q.slice(0, 90)}" via <strong>${model}</strong> using hybrid memory synthesis.`;
+      `Answered "<strong>${escapeHtml(prompt.slice(0, 72))}</strong>" locally via <code>LocalInferenceEngine</code> + Room semantic index.`;
+    tags.push('<span class="tag tag-emerald mono">Local RAG Ready</span>');
   }
 
-  simMeta.innerHTML = metaTags.join("");
+  simTags.innerHTML = tags.join("");
 }
 
-document.querySelectorAll(".sim-presets .chip").forEach((btn) => {
+document.querySelectorAll(".policy-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll(".sim-presets .chip").forEach((c) => c.classList.remove("active"));
+    document.querySelectorAll(".policy-btn").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
-    simInput.value = btn.getAttribute("data-prompt");
-    runRouterSimulation(simInput.value);
+    routingMode = btn.getAttribute("data-mode");
+    evaluateRouter();
   });
 });
 
-simRun.addEventListener("click", () => runRouterSimulation(simInput.value));
-simOffline.addEventListener("change", () => runRouterSimulation(simInput.value));
-simInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") runRouterSimulation(simInput.value);
+document.querySelectorAll(".preset-row .chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll(".preset-row .chip").forEach((c) => c.classList.remove("active"));
+    chip.classList.add("active");
+    simInput.value = chip.getAttribute("data-prompt");
+    flagPrivacy.checked = chip.getAttribute("data-force-private") === "true";
+    evaluateRouter();
+  });
 });
 
-// 8-Screen Interactive Showcase
-const SCREENS = {
-  chat: {
-    badge: "HOME / AI CHAT",
-    title: "Hybrid Conversational Workspace",
-    desc: "Streaming AI responses with Memory Citations, Knowledge Graph links, Voice Push-to-Talk with TTS barge-in, Privacy-Sensitive turn lock, and inline Android action confirmations.",
-    cards: [
-      { label: "Hybrid Core", body: "Displays LOCAL vs CLOUD route, model ID, latency, and token usage per reply." },
-      { label: "Voice Barge-In", body: "Tap mic anytime to interrupt TTS playback and speak your next command." },
-      { label: "RAG Citations", body: "Shows exact personal memory scores & knowledge graph paths grounding the answer." },
-      { label: "Action Cards", body: "Proposed actions open ActionConfirmationDialog before running on Android." }
-    ]
+[flagPrivacy, flagOnline, flagAuth].forEach((el) => el.addEventListener("change", evaluateRouter));
+simRun.addEventListener("click", evaluateRouter);
+simInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") evaluateRouter();
+});
+evaluateRouter();
+
+// ---------------------------------------------------------------------------
+// 2. Faithful 8 Jetpack Compose Screens Showcase
+// ---------------------------------------------------------------------------
+const deviceScreen = document.getElementById("device-screen-body");
+const screenTabs = document.querySelectorAll(".screen-tab");
+const dnavItems = document.querySelectorAll(".dnav-item");
+
+const uiState = {
+  screen: "chat",
+  showActionDialog: false,
+  memorySubTab: "Graph",
+  selectedNode: "atlas",
+  selectedModelId: "nexa-core-offline",
+  ocrSelections: new Set(["$450.00", "https://nexadroid.online"]),
+  tasksDone: new Set(["t1"]),
+  permissions: {
+    mic: true,
+    notifications: true,
+    accessibility: false,
+    notifListener: true,
+    exactAlarms: true
   },
-  memory: {
-    badge: "MEMORY CENTER",
-    title: "Short-Term, Long-Term & Knowledge Graph",
-    desc: "Inspect 24h ephemeral session context, pinned long-term facts, semantic search hits, and an interactive node-edge Knowledge Graph canvas.",
-    cards: [
-      { label: "Semantic Vector Search", body: "128-dim normalized embeddings + lexical overlap ranking on-device." },
-      { label: "Knowledge Graph", body: "Automatically links People, Projects, Topics, and URLs." },
-      { label: "AES-256 Sensitive Notes", body: "Optional Keystore encryption per memory item." },
-      { label: "Portable Export", body: "One-tap export to Markdown or JSON via Android Share Sheet." }
-    ]
-  },
-  screen: {
-    badge: "SCREEN INTELLIGENCE",
-    title: "Explicit-Consent OCR & UI Understanding",
-    desc: "Triggers Android MediaProjection OS consent dialog, imports screenshots for ML Kit OCR, or reads armed Accessibility UI elements while skipping password fields.",
-    cards: [
-      { label: "MediaProjection Service", body: "Foreground notification transparently signals active single-frame capture." },
-      { label: "ML Kit On-Device OCR", body: "Extracts text, URLs, emails, dates, and currency amounts offline." },
-      { label: "Accessibility Safeguard", body: "Password nodes (isPassword) and excluded packages are never captured." },
-      { label: "Selective Memory Save", body: "Choose extracted items via checkboxes to save into Long-Term Memory." }
-    ]
-  },
-  automation: {
-    badge: "AUTOMATION CENTER",
-    title: "Confirmation-Gated Actions & Workflows",
-    desc: "Launch installed apps, jump to Android settings, schedule WorkManager reminders, open websites, draft SMS, inspect notifications, or chain multi-step routines.",
-    cards: [
-      { label: "Risk Classification", body: "Categorizes actions as LOW, MEDIUM, HIGH, or SENSITIVE." },
-      { label: "Multi-Step Workflows", body: "Executes sequential plans with live step status and user gating." },
-      { label: "Notification Assistant", body: "Reads & dismisses active notifications when OS Notification Access is granted." },
-      { label: "Auditable History", body: "Persists every authorized or blocked action in Room audit_logs." }
-    ]
-  },
-  models: {
-    badge: "AI MODEL MANAGER",
-    title: "Local GGUF Downloads, Cloud Switching & Telemetry",
-    desc: "Manage Qwen 2.5, Llama 3.2, Gemma 2 GGUF downloads with progress & SHA-256 verification, switch OpenAI/Anthropic/Gemini models, and inspect token telemetry.",
-    cards: [
-      { label: "Built-In NexaCore", body: "Zero-setup offline RAG & intent synthesis always available." },
-      { label: "GGUF Download Manager", body: "Streaming OkHttp downloads with progress bars, cancel, and checksum check." },
-      { label: "Routing Policies", body: "Switch between AUTO, LOCAL_ONLY, CLOUD_PREFERRED, and OFFLINE." },
-      { label: "Usage Analytics", body: "Tracks local vs cloud split, offline fallbacks, tokens, and average ms." }
-    ]
-  },
-  projects: {
-    badge: "PROJECT & TASK MANAGER",
-    title: "Projects, Tasks & WorkManager Reminders",
-    desc: "Organize initiatives by priority, toggle task completion, and attach local 30-minute notification reminders scheduled via WorkManager.",
-    cards: [
-      { label: "Priority Tracking", body: "LOW, MEDIUM, HIGH, and CRITICAL project prioritization." },
-      { label: "Local Notifications", body: "ReminderWorker delivers reliable offline task notifications." },
-      { label: "Room Persistence", body: "Projects and tasks cascade cleanly in local SQLite storage." },
-      { label: "Backend Sync Ready", body: "Mirrors FastAPI /api/v1/projects endpoints." }
-    ]
-  },
-  privacy: {
-    badge: "SETTINGS & PRIVACY",
-    title: "Encrypted Keys, Permissions & Data Wipe",
-    desc: "Configure Obsidian/Quartz themes, encrypted cloud API keys, Voice TTS rate/pitch, live Android permission toggles, excluded apps, and full device wipe.",
-    cards: [
-      { label: "Encrypted Key Vault", body: "Keys stored in EncryptedSharedPreferences and masked in UI." },
-      { label: "Permission Dashboard", body: "Live checks for Mic, Notifications, Accessibility, Notification Access & Alarms." },
-      { label: "Excluded App List", body: "Block sensitive apps from ever being inspected by Screen Intelligence." },
-      { label: "Total Local Wipe", body: "Two-step confirmation deletes DB, DataStore, keys, models & cache." }
-    ]
-  },
-  activity: {
-    badge: "SYSTEM ACTIVITY DASHBOARD",
-    title: "Real-Time Telemetry & Audit Log",
-    desc: "Live view of network status, WebSocket connection to FastAPI, memory/screen/project counts, token usage, and auditable event timeline.",
-    cards: [
-      { label: "Live Sync Status", body: "Shows NETWORK ONLINE / OFFLINE MODE and BACKEND WS LIVE status." },
-      { label: "Resource Counters", body: "Real-time counts for memories, screens, projects, AI runs & tokens." },
-      { label: "Audit Trail", body: "Timestamped record of every AI route, screen OCR, and device action." },
-      { label: "Risk Indicators", body: "Displays confirmation state and risk badge for each recorded event." }
-    ]
-  }
+  wipeArmed: false
 };
 
-const phoneScreen = document.getElementById("phone-screen-content");
+const GRAPH_NODES = {
+  atlas: { label: "Project Atlas", type: "project", color: "var(--emerald)", x: 140, y: 78, note: "Kubernetes rollout · pinned long-term" },
+  maya: { label: "Maya Chen", type: "person", color: "var(--violet)", x: 52, y: 42, note: "Infra lead · Friday 15:00 sync" },
+  k8s: { label: "K8s Cluster", type: "topic", color: "var(--cyan)", x: 228, y: 44, note: "128-dim embedding cluster" },
+  web: { label: "nexadroid.online", type: "url", color: "var(--cyan)", x: 220, y: 122, note: "Public website & TLS endpoint" }
+};
 
-function renderScreen(key) {
-  const s = SCREENS[key];
-  phoneScreen.innerHTML = `
-    <span class="pill pill-cyan">${s.badge}</span>
-    <h3 style="margin-top:10px">${s.title}</h3>
-    <p style="color:var(--muted);font-size:0.9rem">${s.desc}</p>
-    <div class="screen-mock-grid">
-      ${s.cards
-        .map((c) => `<div class="mock-box"><strong>${c.label}</strong><span>${c.body}</span></div>`)
-        .join("")}
-    </div>
-  `;
+const MODELS_CATALOG = [
+  { id: "nexa-core-offline", name: "NexaCore On-Device (Built-in)", meta: "Embedded · Native · 12 MB", local: true },
+  { id: "qwen2.5-1.5b-instruct-q4", name: "Qwen 2.5 1.5B Instruct (GGUF)", meta: "1.5B · Q4_K_M · 986 MB", local: true },
+  { id: "llama-3.2-3b-instruct-q4", name: "Llama 3.2 3B Instruct (GGUF)", meta: "3B · Q4_K_M · 2,019 MB", local: true },
+  { id: "gemma-2-2b-it-q4", name: "Gemma 2 2B Instruct (GGUF)", meta: "2B · Q4_K_M · 1,620 MB", local: true },
+  { id: "gpt-4o-mini", name: "OpenAI GPT-4o Mini", meta: "Cloud · reasoning / vision", local: false },
+  { id: "claude-3-5-haiku-latest", name: "Anthropic Claude 3.5 Haiku", meta: "Cloud · reasoning / coding", local: false },
+  { id: "gemini-2.0-flash", name: "Google Gemini 2.0 Flash", meta: "Cloud · multimodal / fast", local: false }
+];
+
+function renderDeviceScreen() {
+  switch (uiState.screen) {
+    case "chat": {
+      deviceScreen.innerHTML = `
+        <div class="d-card d-card-highlight">
+          <div class="d-header">
+            <div class="d-header-left">
+              <span class="orb-mini" aria-hidden="true"></span>
+              <div>
+                <p class="d-title">NexaDroid AI</p>
+                <span class="d-sub mono">AUTO · Hybrid Core</span>
+              </div>
+            </div>
+            <span class="tag tag-emerald mono">LOCAL</span>
+          </div>
+          <div class="d-chips" style="margin-top:8px;">
+            <span class="d-chip on">Strict Local Turn</span>
+            <span class="d-chip">Offline OFF</span>
+          </div>
+        </div>
+        <div class="d-bubble d-bubble-user">Open Wi-Fi settings and remind me about Atlas at 3 PM.</div>
+        <div class="d-bubble d-bubble-ai">
+          <div class="d-chips" style="margin-bottom:6px;">
+            <span class="tag tag-emerald mono">nexa-core-offline · 14 ms</span>
+            <span class="tag tag-violet mono">RAG: Project Atlas (92%)</span>
+          </div>
+          Prepared Android settings navigation and a WorkManager reminder. Review details before authorizing:
+          <div>
+            <button type="button" class="d-btn-sm" id="d-open-dialog">${uiState.showActionDialog ? "Hide" : "Review"} ActionConfirmationDialog</button>
+          </div>
+        </div>
+        ${
+          uiState.showActionDialog
+            ? `<div class="d-dialog">
+                <strong class="mono" style="color:var(--amber);">Confirm Android Action</strong>
+                <div class="d-chips" style="margin:6px 0;">
+                  <span class="tag tag-cyan mono">OPEN_SETTINGS</span>
+                  <span class="tag tag-emerald mono">RISK: LOW</span>
+                </div>
+                <div>Target: <code>android.settings.WIFI_SETTINGS</code></div>
+                <div class="d-dialog-actions">
+                  <button type="button" class="d-btn-sm" id="d-dismiss-dialog">Cancel</button>
+                  <button type="button" class="d-btn-sm" id="d-confirm-dialog">Authorize &amp; Run</button>
+                </div>
+              </div>`
+            : ""
+        }
+      `;
+      const toggleBtn = document.getElementById("d-open-dialog");
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", () => {
+          uiState.showActionDialog = !uiState.showActionDialog;
+          renderDeviceScreen();
+        });
+      }
+      ["d-dismiss-dialog", "d-confirm-dialog"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("click", () => {
+            uiState.showActionDialog = false;
+            renderDeviceScreen();
+          });
+        }
+      });
+      break;
+    }
+
+    case "memory": {
+      const activeNode = GRAPH_NODES[uiState.selectedNode];
+      deviceScreen.innerHTML = `
+        <div class="d-header">
+          <div>
+            <p class="d-title">Memory Center</p>
+            <span class="d-sub">128-dim cosine RAG + KnowledgeGraphCanvas</span>
+          </div>
+          <span class="tag tag-violet mono">AES-256</span>
+        </div>
+        <div class="d-subtabs">
+          ${["All", "Long", "Short", "Graph"]
+            .map(
+              (tab) =>
+                `<button type="button" class="d-subtab ${uiState.memorySubTab === tab ? "active" : ""}" data-memtab="${tab}">${tab}</button>`
+            )
+            .join("")}
+        </div>
+        ${
+          uiState.memorySubTab === "Graph"
+            ? `<div class="d-graph-box">
+                <svg class="d-graph-svg" viewBox="0 0 280 155" aria-label="Knowledge graph nodes and edges">
+                  <line x1="140" y1="78" x2="52" y2="42" stroke="var(--outline)" stroke-width="2" />
+                  <line x1="140" y1="78" x2="228" y2="44" stroke="var(--outline)" stroke-width="2" />
+                  <line x1="140" y1="78" x2="220" y2="122" stroke="var(--outline)" stroke-width="2" />
+                  ${Object.entries(GRAPH_NODES)
+                    .map(([id, n]) => {
+                      const sel = id === uiState.selectedNode;
+                      return `
+                        <g class="d-graph-node" data-node="${id}">
+                          ${sel ? `<circle cx="${n.x}" cy="${n.y}" r="20" fill="${n.color}" opacity="0.22" />` : ""}
+                          <circle cx="${n.x}" cy="${n.y}" r="${sel ? 12 : 9}" fill="${n.color}" />
+                          <text x="${n.x}" y="${n.y + 22}" text-anchor="middle" fill="var(--text)" font-size="9" font-family="JetBrains Mono, monospace">${n.label}</text>
+                        </g>
+                      `;
+                    })
+                    .join("")}
+                </svg>
+                <div class="d-list-item" style="margin-top:6px;">
+                  <div>
+                    <strong>${activeNode.label}</strong>
+                    <span class="mono">${activeNode.type} · ${activeNode.note}</span>
+                  </div>
+                  <span class="tag tag-cyan mono">tap node</span>
+                </div>
+              </div>`
+            : `<div class="d-list-item">
+                <div><strong>Project Atlas Rollout</strong><span>Long-Term · Pinned · AES-256 encrypted</span></div>
+                <span class="tag tag-emerald mono">0.94</span>
+              </div>
+              <div class="d-list-item">
+                <div><strong>Maya Chen · Infra Sync</strong><span>Long-Term · Graph entity: person</span></div>
+                <span class="tag tag-violet mono">0.89</span>
+              </div>
+              <div class="d-list-item">
+                <div><strong>Session Context (24h TTL)</strong><span>Short-Term · Ephemeral working window</span></div>
+                <span class="tag tag-cyan mono">TTL 19h</span>
+              </div>`
+        }
+        <div class="d-list-item">
+          <div><strong>Portable Export</strong><span>Markdown or JSON via Android Share Sheet</span></div>
+          <span class="tag tag-emerald mono">Ready</span>
+        </div>
+      `;
+      deviceScreen.querySelectorAll("[data-memtab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          uiState.memorySubTab = btn.getAttribute("data-memtab");
+          renderDeviceScreen();
+        });
+      });
+      deviceScreen.querySelectorAll("[data-node]").forEach((node) => {
+        node.addEventListener("click", () => {
+          uiState.selectedNode = node.getAttribute("data-node");
+          renderDeviceScreen();
+        });
+      });
+      break;
+    }
+
+    case "screen": {
+      const entities = ["$450.00", "2026-12-15", "https://nexadroid.online"];
+      deviceScreen.innerHTML = `
+        <div class="d-card d-card-highlight">
+          <div class="d-header">
+            <div>
+              <p class="d-title">Screen Intelligence</p>
+              <span class="d-sub">On-demand MediaProjection + ML Kit OCR</span>
+            </div>
+            <span class="tag tag-emerald mono">CONSENT ON</span>
+          </div>
+          <div class="d-chips" style="margin-top:8px;">
+            <span class="tag tag-cyan mono">isPassword == true skipped</span>
+            <span class="tag tag-amber mono">Cloud Upload: OFF</span>
+          </div>
+        </div>
+        <div class="d-card">
+          <div class="d-sub mono" style="margin-bottom:6px;">PrivacyPolicyGuard Blocked Keywords</div>
+          <div class="d-chips">
+            <span class="d-chip">1password</span>
+            <span class="d-chip">bitwarden</span>
+            <span class="d-chip">bank</span>
+            <span class="d-chip">wallet</span>
+            <span class="d-chip">authenticator</span>
+          </div>
+        </div>
+        <div class="d-card">
+          <div class="d-sub mono" style="margin-bottom:6px;">Extracted OCR Entities (Tap to Select)</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            ${entities
+              .map((ent) => {
+                const active = uiState.ocrSelections.has(ent);
+                return `<button type="button" class="d-list-item d-interactive-item ${active ? "active-item" : ""}" data-ocr="${ent}">
+                  <div><strong class="mono">${ent}</strong><span>ML Kit offline entity</span></div>
+                  <span class="tag ${active ? "tag-emerald" : "tag-cyan"} mono">${active ? "Saved" : "Select"}</span>
+                </button>`;
+              })
+              .join("")}
+          </div>
+        </div>
+      `;
+      deviceScreen.querySelectorAll("[data-ocr]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.getAttribute("data-ocr");
+          if (uiState.ocrSelections.has(val)) uiState.ocrSelections.delete(val);
+          else uiState.ocrSelections.add(val);
+          renderDeviceScreen();
+        });
+      });
+      break;
+    }
+
+    case "automation": {
+      deviceScreen.innerHTML = `
+        <div class="d-header">
+          <div>
+            <p class="d-title">Automation Center</p>
+            <span class="d-sub">9 ActionTypes · Mandatory ActionConfirmationDialog</span>
+          </div>
+          <span class="tag tag-amber mono">GATED</span>
+        </div>
+        <div class="d-chips">
+          <span class="d-chip on mono">OPEN_APP</span>
+          <span class="d-chip mono">OPEN_SETTINGS</span>
+          <span class="d-chip mono">CREATE_REMINDER</span>
+          <span class="d-chip mono">DRAFT_MESSAGE</span>
+          <span class="d-chip mono">MULTI_STEP_WORKFLOW</span>
+        </div>
+        <div class="d-list-item">
+          <div><strong>Open Android Wi-Fi Settings</strong><span class="mono">OPEN_SETTINGS · com.android.settings</span></div>
+          <span class="tag tag-emerald mono">LOW</span>
+        </div>
+        <div class="d-list-item">
+          <div><strong>Schedule ReminderWorker (30m)</strong><span class="mono">CREATE_REMINDER · WorkManager</span></div>
+          <span class="tag tag-amber mono">MEDIUM</span>
+        </div>
+        <div class="d-list-item">
+          <div><strong>Morning Focus Workflow (3 steps)</strong><span class="mono">MULTI_STEP_WORKFLOW · Room audited</span></div>
+          <span class="tag tag-crimson mono">SENSITIVE</span>
+        </div>
+      `;
+      break;
+    }
+
+    case "models": {
+      deviceScreen.innerHTML = `
+        <div class="d-header">
+          <div>
+            <p class="d-title">AI Model Manager</p>
+            <span class="d-sub">LocalModelRegistry.kt · SHA-256 GGUF</span>
+          </div>
+          <span class="tag tag-cyan mono">Tap to activate</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          ${MODELS_CATALOG.map((m) => {
+            const active = m.id === uiState.selectedModelId;
+            return `<button type="button" class="d-list-item d-interactive-item ${active ? "active-item" : ""}" data-model="${m.id}">
+              <div>
+                <strong>${m.name}</strong>
+                <span class="mono">${m.meta}</span>
+              </div>
+              <span class="tag ${active ? "tag-emerald" : m.local ? "tag-violet" : "tag-cyan"} mono">${active ? "ACTIVE" : m.local ? "LOCAL" : "CLOUD"}</span>
+            </button>`;
+          }).join("")}
+        </div>
+      `;
+      deviceScreen.querySelectorAll("[data-model]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          uiState.selectedModelId = btn.getAttribute("data-model");
+          renderDeviceScreen();
+        });
+      });
+      break;
+    }
+
+    case "projects": {
+      const tasks = [
+        { id: "t1", title: "Verify TLS 1.3 on nexadroid.online", priority: "CRITICAL", badge: "tag-crimson" },
+        { id: "t2", title: "Benchmark Qwen 2.5 1.5B Q4_K_M latency", priority: "HIGH", badge: "tag-amber" },
+        { id: "t3", title: "Export Knowledge Graph backup (JSON)", priority: "MEDIUM", badge: "tag-cyan" }
+      ];
+      deviceScreen.innerHTML = `
+        <div class="d-header">
+          <div>
+            <p class="d-title">Project &amp; Task Manager</p>
+            <span class="d-sub">Room ProjectEntity + WorkManager 30m alerts</span>
+          </div>
+          <span class="tag tag-emerald mono">Offline Ready</span>
+        </div>
+        ${tasks
+          .map((t) => {
+            const done = uiState.tasksDone.has(t.id);
+            return `<button type="button" class="d-list-item d-interactive-item ${done ? "active-item" : ""}" data-task="${t.id}">
+              <div>
+                <strong style="${done ? "text-decoration:line-through;opacity:0.7;" : ""}">${t.title}</strong>
+                <span class="mono">ReminderWorker · ${done ? "Completed" : "Scheduled in 30m"}</span>
+              </div>
+              <span class="tag ${t.badge} mono">${t.priority}</span>
+            </button>`;
+          })
+          .join("")}
+      `;
+      deviceScreen.querySelectorAll("[data-task]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-task");
+          if (uiState.tasksDone.has(id)) uiState.tasksDone.delete(id);
+          else uiState.tasksDone.add(id);
+          renderDeviceScreen();
+        });
+      });
+      break;
+    }
+
+    case "privacy": {
+      const perms = [
+        ["mic", "Microphone (SpeechRecognizer)"],
+        ["notifications", "POST_NOTIFICATIONS"],
+        ["accessibility", "Accessibility Inspection (Armed Only)"],
+        ["notifListener", "NotificationListenerService"],
+        ["exactAlarms", "WorkManager Reminders"]
+      ];
+      deviceScreen.innerHTML = `
+        <div class="d-header">
+          <div>
+            <p class="d-title">Settings &amp; Privacy</p>
+            <span class="d-sub">PermissionAuditor + EncryptedSharedPreferences</span>
+          </div>
+          <span class="tag tag-emerald mono">AES-256</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          ${perms
+            .map(([key, label]) => {
+              const on = uiState.permissions[key];
+              return `<button type="button" class="d-list-item d-interactive-item" data-perm="${key}">
+                <div><strong>${label}</strong><span class="mono">Tap to preview state</span></div>
+                <span class="tag ${on ? "tag-emerald" : "tag-amber"} mono">${on ? "GRANTED" : "OFF"}</span>
+              </button>`;
+            })
+            .join("")}
+        </div>
+        <div class="d-list-item" style="border-color:var(--crimson-soft);">
+          <div><strong>LocalDataWiper</strong><span>Clears 10 Room tables, DataStore, keys &amp; GGUFs</span></div>
+          <button type="button" class="d-btn-sm" id="d-wipe-btn" style="margin-top:0;border-color:var(--crimson);color:var(--crimson);background:var(--crimson-soft);">
+            ${uiState.wipeArmed ? "Confirm Wipe?" : "Wipe Local"}
+          </button>
+        </div>
+      `;
+      deviceScreen.querySelectorAll("[data-perm]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const k = btn.getAttribute("data-perm");
+          uiState.permissions[k] = !uiState.permissions[k];
+          renderDeviceScreen();
+        });
+      });
+      const wipeBtn = document.getElementById("d-wipe-btn");
+      if (wipeBtn) {
+        wipeBtn.addEventListener("click", () => {
+          uiState.wipeArmed = !uiState.wipeArmed;
+          renderDeviceScreen();
+        });
+      }
+      break;
+    }
+
+    case "activity": {
+      deviceScreen.innerHTML = `
+        <div class="d-header">
+          <div>
+            <p class="d-title">System Activity</p>
+            <span class="d-sub">ConnectivityMonitor + /ws/assistant</span>
+          </div>
+          <span class="tag tag-emerald mono">WS LIVE</span>
+        </div>
+        <div class="d-card">
+          <div class="d-header">
+            <strong style="font-size:0.78rem;">Local vs Cloud Inference Split</strong>
+            <span class="mono" style="font-size:0.74rem;color:var(--emerald);">84% LOCAL</span>
+          </div>
+          <div class="d-progress"><span style="width:84%;"></span></div>
+          <div class="d-sub mono" style="margin-top:6px;">Room DB: 10 entities · Avg local latency: 14 ms</div>
+        </div>
+        <div class="d-list-item">
+          <div><strong>HybridAiRouter · LOCAL</strong><span class="mono">nexa-core-offline · 2 RAG hits</span></div>
+          <span class="tag tag-emerald mono">OK</span>
+        </div>
+        <div class="d-list-item">
+          <div><strong>ScreenIntelligenceEngine</strong><span class="mono">Excluded app com.bank.app skipped</span></div>
+          <span class="tag tag-amber mono">BLOCKED</span>
+        </div>
+        <div class="d-list-item">
+          <div><strong>AutomationEngine</strong><span class="mono">OPEN_SETTINGS authorized by user</span></div>
+          <span class="tag tag-cyan mono">AUDITED</span>
+        </div>
+      `;
+      break;
+    }
+  }
 }
 
-document.querySelectorAll(".screen-tab").forEach((tab) => {
+function selectScreen(screenKey) {
+  uiState.screen = screenKey;
+  screenTabs.forEach((tab) => {
+    const active = tab.getAttribute("data-screen") === screenKey;
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-selected", String(active));
+  });
+  const navKey = ["chat", "memory", "screen", "automation"].includes(screenKey) ? screenKey : "models";
+  dnavItems.forEach((item) => {
+    item.classList.toggle("active", item.getAttribute("data-dnav") === navKey);
+  });
+  renderDeviceScreen();
+}
+
+screenTabs.forEach((tab) => {
+  tab.addEventListener("click", () => selectScreen(tab.getAttribute("data-screen")));
+});
+
+dnavItems.forEach((item) => {
+  item.addEventListener("click", () => selectScreen(item.getAttribute("data-dnav")));
+});
+
+selectScreen("chat");
+
+// ---------------------------------------------------------------------------
+// 3. 14-Module Android Architecture Explorer (Real Repo Packages)
+// ---------------------------------------------------------------------------
+const MODULES = [
+  {
+    id: ":app",
+    pkg: "com.nexadroid.app",
+    summary: "Application entry point (NexaDroidApp), adaptive NavigationBar/NavigationRail shell (MainActivity), 3-step Onboarding, Chat, Memory, Screen Intelligence, and Automation UIs.",
+    classes: ["MainActivity", "HomeChatScreen", "MemoryCenterScreen", "ScreenIntelligenceScreen", "AutomationCenterScreen"]
+  },
+  {
+    id: ":ai-engine",
+    pkg: "com.nexadroid.aiengine",
+    summary: "6-step HybridAiRouter decision logic, RAG context prompt synthesis, latency/token telemetry logging, automatic local fallback, and IntentActionParser.",
+    classes: ["HybridAiRouter", "IntentActionParser", "RoutingDecision"]
+  },
+  {
+    id: ":local-models",
+    pkg: "com.nexadroid.localmodels",
+    summary: "On-device model catalog (NexaCore, Qwen 2.5, Llama 3.2, Gemma 2), streaming OkHttp GGUF ModelDownloadManager with SHA-256 verification, and LocalInferenceEngine.",
+    classes: ["LocalModelRegistry", "ModelDownloadManager", "LocalInferenceEngine"]
+  },
+  {
+    id: ":cloud-ai",
+    pkg: "com.nexadroid.cloudai",
+    summary: "Reads encrypted credentials from :security and orchestrates OpenAI, Anthropic, Gemini, or self-hosted FastAPI backend proxy responses.",
+    classes: ["CloudAiOrchestrator", "CloudProviderKind"]
+  },
+  {
+    id: ":memory",
+    pkg: "com.nexadroid.memory",
+    summary: "Generates normalized 128-dimensional local embeddings, maintains entity-relation Knowledge Graphs, and runs hybrid semantic + lexical RAG search with Markdown/JSON export.",
+    classes: ["EmbeddingEngine", "KnowledgeGraphEngine", "MemoryRepository"]
+  },
+  {
+    id: ":screen-intelligence",
+    pkg: "com.nexadroid.screenintel",
+    summary: "Consent-gated foreground MediaProjection capture, ML Kit on-device OCR, and armed-only NexaAccessibilityService that ignores isPassword nodes.",
+    classes: ["ScreenCaptureService", "NexaAccessibilityService", "ScreenIntelligenceEngine"]
+  },
+  {
+    id: ":automation",
+    pkg: "com.nexadroid.automation",
+    summary: "Executes confirmed Android intents (apps, Settings, WorkManager ReminderWorker, URLs, share/clipboard, SMS drafts, multi-step WorkflowPlan) and Notification access.",
+    classes: ["AutomationEngine", "ReminderWorker", "NexaNotificationListenerService"]
+  },
+  {
+    id: ":voice",
+    pkg: "com.nexadroid.voice",
+    summary: "Android SpeechRecognizer voice capture, configurable TextToSpeech rate/pitch with instant barge-in interrupt(), and opt-in wake-phrase stripping.",
+    classes: ["SpeechToTextManager", "TextToSpeechManager", "VoiceConversationController"]
+  },
+  {
+    id: ":security",
+    pkg: "com.nexadroid.security",
+    summary: "Android Keystore AES-256-GCM encryption, EncryptedSharedPreferences credential vault, PrivacyPolicyGuard package exclusions, and PermissionAuditor.",
+    classes: ["CryptoManager", "SecureCredentialStore", "PrivacyPolicyGuard", "PermissionAuditor"]
+  },
+  {
+    id: ":database",
+    pkg: "com.nexadroid.database",
+    summary: "Room NexaDatabase with 10 SQLite entities & DAOs, Jetpack Preferences DataStore, and LocalDataWiper for complete device wipe.",
+    classes: ["NexaDatabase", "NexaPreferencesDataStore", "LocalDataWiper"]
+  },
+  {
+    id: ":networking",
+    pkg: "com.nexadroid.networking",
+    summary: "OkHttp 4.12 TLS transport, ConnectivityMonitor, provider clients (OpenAI/Anthropic/Gemini/Ollama), and NexaBackendClient REST + WebSocket client.",
+    classes: ["ConnectivityMonitor", "CloudApiClients", "NexaBackendClient"]
+  },
+  {
+    id: ":ui-components",
+    pkg: "com.nexadroid.uicomponents",
+    summary: "Obsidian Neural & Luminous Quartz Material 3 theme tokens, NexaDroidLogo, NeuralPulseOrb, ActionConfirmationDialog, and KnowledgeGraphCanvas.",
+    classes: ["NexaDroidTheme", "NexaDroidLogo", "ActionConfirmationDialog", "KnowledgeGraphCanvas"]
+  },
+  {
+    id: ":feature-settings",
+    pkg: "com.nexadroid.featuresettings",
+    summary: "Feature screens and Hilt ViewModels for AI Model Manager, Project & Task Manager, Settings & Privacy, and System Activity Dashboard.",
+    classes: ["ModelManagerScreen", "ProjectManagerScreen", "SettingsPrivacyScreen", "SystemActivityScreen"]
+  },
+  {
+    id: ":core",
+    pkg: "com.nexadroid.core",
+    summary: "Shared immutable Kotlin domain models (RoutingMode, ActionType, MemoryItem, ProposedAction), AppResult, DispatcherProvider, and TextUtils.",
+    classes: ["DomainModels", "AppResult", "DispatcherProvider", "TextUtils"]
+  }
+];
+
+const moduleGrid = document.getElementById("module-grid");
+const moduleDetail = document.getElementById("module-detail");
+let activeModuleId = ":ai-engine";
+
+function renderModules() {
+  moduleGrid.innerHTML = MODULES.map(
+    (m) =>
+      `<button type="button" class="mod-btn mono ${m.id === activeModuleId ? "active" : ""}" role="tab" aria-selected="${
+        m.id === activeModuleId
+      }" data-mod="${m.id}">${m.id}</button>`
+  ).join("");
+
+  const current = MODULES.find((m) => m.id === activeModuleId) || MODULES[0];
+  moduleDetail.innerHTML = `
+    <div class="module-detail-head">
+      <h3 class="mono">${current.id}</h3>
+      <span class="tag tag-cyan mono">${current.pkg}</span>
+    </div>
+    <p>${current.summary}</p>
+    <div class="trace-tags">
+      ${current.classes.map((c) => `<span class="tag tag-violet mono">${c}</span>`).join("")}
+    </div>
+  `;
+
+  moduleGrid.querySelectorAll("[data-mod]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeModuleId = btn.getAttribute("data-mod");
+      renderModules();
+    });
+  });
+}
+
+renderModules();
+
+// ---------------------------------------------------------------------------
+// 4. Tabbed Build & Run Snippets
+// ---------------------------------------------------------------------------
+const BUILD_SNIPPETS = {
+  android: `git clone https://github.com/yashab-cyber/NexaDroid.git
+cd NexaDroid/android
+./gradlew testDebugUnitTest assembleDebug
+# Output APK: android/app/build/outputs/apk/debug/app-debug.apk`,
+  sqlite: `cd backend
+cp ../config/.env.example .env
+pip install -r requirements.txt
+pytest -v
+uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload`,
+  docker: `cp config/.env.example backend/.env
+docker compose up --build
+# Swagger UI: http://localhost:8000/docs
+# WebSocket hub: ws://localhost:8000/ws/assistant`
+};
+
+const buildCodeBlock = document.getElementById("build-code-block");
+const buildCopy = document.getElementById("build-copy");
+let currentBuildKey = "android";
+
+document.querySelectorAll(".build-tab").forEach((tab) => {
   tab.addEventListener("click", () => {
-    document.querySelectorAll(".screen-tab").forEach((t) => t.classList.remove("active"));
-    tab.classList.add("active");
-    renderScreen(tab.getAttribute("data-screen"));
+    currentBuildKey = tab.getAttribute("data-build");
+    document.querySelectorAll(".build-tab").forEach((t) => {
+      const active = t === tab;
+      t.classList.toggle("active", active);
+      t.setAttribute("aria-selected", String(active));
+    });
+    buildCodeBlock.innerHTML = `<code>${escapeHtml(BUILD_SNIPPETS[currentBuildKey])}</code>`;
   });
 });
 
-renderScreen("chat");
-
-// Copy buttons
-document.querySelectorAll(".copy-btn").forEach((btn) => {
-  btn.addEventListener("click", async () => {
-    const text = btn.getAttribute("data-copy");
-    try {
-      await navigator.clipboard.writeText(text);
-      const orig = btn.textContent;
-      btn.textContent = "Copied!";
-      setTimeout(() => (btn.textContent = orig), 1600);
-    } catch {
-      btn.textContent = "Select & Copy";
-    }
-  });
+buildCopy.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(BUILD_SNIPPETS[currentBuildKey]);
+    const orig = buildCopy.textContent;
+    buildCopy.textContent = "Copied";
+    setTimeout(() => {
+      buildCopy.textContent = orig;
+    }, 1500);
+  } catch {
+    buildCopy.textContent = "Select & Copy";
+  }
 });
