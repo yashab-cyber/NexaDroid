@@ -7,12 +7,12 @@
 ### Next-Generation Privacy-First Android AI Operating Companion
 
 [![Release](https://img.shields.io/github/v/release/yashab-cyber/NexaDroid?style=for-the-badge&color=38BDF8)](https://github.com/yashab-cyber/NexaDroid/releases/tag/v1.0.0)
-[![Website](https://img.shields.io/badge/Website-Live%20Demo-34D399?style=for-the-badge)](https://yashab-cyber.github.io/NexaDroid/)
+[![Website](https://img.shields.io/badge/Website-nexadroid.online-34D399?style=for-the-badge)](https://nexadroid.online)
 [![Android](https://img.shields.io/badge/Android-API%2026%2B%20%7C%20Kotlin%20%26%20Compose-818CF8?style=for-the-badge)](android/)
 [![Backend](https://img.shields.io/badge/Backend-FastAPI%20%2B%20PostgreSQL-0284C7?style=for-the-badge)](backend/)
 [![X](https://img.shields.io/badge/X-@yashabcyber-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/yashabcyber)
 
-**[Live Website](https://yashab-cyber.github.io/NexaDroid/) · [Download APK (v1.0.0)](https://github.com/yashab-cyber/NexaDroid/releases/tag/v1.0.0) · [Architecture](docs/ARCHITECTURE.md) · [API Docs](docs/API.md) · [Security](docs/SECURITY_PRIVACY.md) · [X (@yashabcyber)](https://x.com/yashabcyber)**
+**[Live Website](https://nexadroid.online) · [Download APK (v1.0.0)](https://github.com/yashab-cyber/NexaDroid/releases/tag/v1.0.0) · [Architecture](docs/ARCHITECTURE.md) · [API Docs](docs/API.md) · [Security](docs/SECURITY_PRIVACY.md) · [X (@yashabcyber)](https://x.com/yashabcyber)**
 
 </div>
 
@@ -187,4 +187,4 @@ In the Android app under **Settings & Privacy**, set Backend URL to `http://10.0
 
 - **Creator**: [Yashab Alam (`yashab-cyber`)](https://github.com/yashab-cyber)
 - **X (Twitter)**: [@yashabcyber](https://x.com/yashabcyber)
-- **Website**: [https://yashab-cyber.github.io/NexaDroid/](https://yashab-cyber.github.io/NexaDroid/)
+- **Website**: [https://nexadroid.online](https://nexadroid.online)

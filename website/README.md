@@ -1,6 +1,6 @@
 # NexaDroid Website
 
-Static showcase website for **Project NexaDroid**, published via GitHub Pages at `https://yashab-cyber.github.io/NexaDroid/`.
+Static showcase website for **Project NexaDroid**, published via GitHub Pages at `https://nexadroid.online` (and mirrored via GitHub Pages workflow from `website/`).
 
 ## Updating the Brand Logo
 
